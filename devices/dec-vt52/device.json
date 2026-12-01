@@ -1,0 +1,23 @@
+{
+  "id": "dec-vt52",
+  "manufacturer": "Digital Equipment Corporation",
+  "model": "VT52",
+  "source": "fritzm/vt52 data/vt52rom.dat",
+  "source_commit": "b1955fdc316304cd34f668866d8dc8ca0745af99",
+  "geometry": {
+    "glyph_width": 7,
+    "glyph_height": 8,
+    "bytes_per_glyph": 8,
+    "glyph_count": 128,
+    "cell_advance": 8
+  },
+  "encoding": {
+    "kind": "7-bit ASCII",
+    "unicode_range": "U+0020-U+007E"
+  },
+  "polarity": "active-low (inverted during decoding)",
+  "notes": [
+    "Original character-generator ROM dump scanned from hardware using an FPGA.",
+    "Control codes are not mapped to Unicode."
+  ]
+}
