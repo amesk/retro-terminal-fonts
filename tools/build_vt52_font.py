@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Build a WOFF2 font from the independently scanned DEC VT52 character ROM.
-
-The ROM dump is fetched from a pinned upstream revision. The source project is
-MIT-licensed; see the device README for provenance and limitations.
-"""
+"""Build a WOFF2 font from the independently scanned DEC VT52 character ROM."""
 from __future__ import annotations
 
 import argparse
@@ -17,7 +13,6 @@ SOURCE_URL = (
     "https://raw.githubusercontent.com/fritzm/vt52/"
     "b1955fdc316304cd34f668866d8dc8ca0745af99/data/vt52rom.dat"
 )
-UPSTREAM_LICENSE = "https://github.com/fritzm/vt52/blob/master/LICENSE"
 
 
 def load_rom(path: Path | None) -> list[int]:
@@ -36,11 +31,11 @@ def load_rom(path: Path | None) -> list[int]:
 
 def glyph_from_rows(rows: list[int], scale: int = 100):
     pen = TTGlyphPen(None)
-    # Seven active pixel columns, eight scan rows. Bit 0 is the leftmost pixel.
+    # In the original PSF conversion, bit 6 is emitted first (leftmost).
     for row_index, bits in enumerate(rows):
         y0 = (7 - row_index) * scale
         for col in range(7):
-            if bits & (1 << col):
+            if bits & (1 << (6 - col)):
                 x0 = col * scale
                 pen.moveTo((x0, y0))
                 pen.lineTo((x0 + scale, y0))
@@ -52,28 +47,23 @@ def glyph_from_rows(rows: list[int], scale: int = 100):
 
 def build_font(rom: list[int], output: Path) -> None:
     fb = FontBuilder(1000, isTTF=True)
-    glyph_order = [".notdef"] + [f"uni{cp:04X}" for cp in range(32, 127)]
-    fb.setupGlyphOrder(glyph_order)
-
+    order = [".notdef"] + [f"uni{cp:04X}" for cp in range(32, 127)]
+    fb.setupGlyphOrder(order)
     glyphs = {".notdef": TTGlyphPen(None).glyph()}
     metrics = {".notdef": (800, 0)}
     for cp in range(32, 127):
-        rows = rom[cp * 8:(cp + 1) * 8]
         name = f"uni{cp:04X}"
-        glyphs[name] = glyph_from_rows(rows)
+        glyphs[name] = glyph_from_rows(rom[cp * 8:(cp + 1) * 8])
         metrics[name] = (800, 0)
-
     fb.setupGlyf(glyphs)
     fb.setupHorizontalMetrics(metrics)
     fb.setupHorizontalHeader(ascent=900, descent=-100)
     fb.setupCharacterMap({cp: f"uni{cp:04X}" for cp in range(32, 127)})
     fb.setupNameTable({
-        "familyName": "DEC VT52",
-        "styleName": "Regular",
+        "familyName": "DEC VT52", "styleName": "Regular",
         "uniqueFontIdentifier": "RetroTerminalFonts-DEC-VT52-1.0",
         "fullName": "DEC VT52 Character Generator",
-        "psName": "DECVT52-CharacterGenerator",
-        "version": "Version 1.0",
+        "psName": "DECVT52-CharacterGenerator", "version": "Version 1.0",
     })
     fb.setupOS2(
         sTypoAscender=900, sTypoDescender=-100, usWinAscent=900,
@@ -84,7 +74,6 @@ def build_font(rom: list[int], output: Path) -> None:
     fb.setupMaxp()
     output.parent.mkdir(parents=True, exist_ok=True)
     fb.save(output)
-    # Convert the generated TrueType outlines to WOFF2 in place.
     from fontTools.ttLib import TTFont
     font = TTFont(output)
     font.flavor = "woff2"
