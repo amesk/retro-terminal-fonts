@@ -1,0 +1,29 @@
+{
+  "id": "elektronika-15ie-00-013",
+  "name": "Elektronika 15IE-00-013",
+  "glyph_width": 7,
+  "glyph_height": 8,
+  "glyph_count": 256,
+  "bytes_per_glyph": 8,
+  "row_stride": 1,
+  "leftmost_bit": 7,
+  "bit_step": -1,
+  "advance_width": 8,
+  "font_ascent": 8,
+  "font_descent": 3,
+  "source": {
+    "description": "Character generator data extracted from mitrenga/tetris app/ie15Chargen.js; upstream comment identifies chargen-15ie.bin, 2048 bytes, CRC32 ed16bf6b, SHA-1 6af9fb75f5375943d5c0ce9ed408e0fb4621b17e.",
+    "url": "https://github.com/mitrenga/tetris/blob/master/app/ie15Chargen.js",
+    "original_filename": "chargen-15ie.bin",
+    "expected_bytes": 2048,
+    "crc32": "ed16bf6b",
+    "sha1": "6af9fb75f5375943d5c0ce9ed408e0fb4621b17e",
+    "rights": "Upstream source labels the data as foreign content; redistribution rights for the ROM dump and extracted glyph data have not been independently established. Included here for reproducible research; review before redistribution."
+  },
+  "encoding": {
+    "description": "Two 128-glyph banks: Latin bank at indices 0x00-0x7F and Cyrillic bank at 0x80-0xFF. Cyrillic bank is mapped using the KOI-7 N1 reference table from GOST 27463-87, with the bank selector represented by bit 7.",
+    "standard": "GOST 27463-87, reference version KOI-7 N1 (figure 4)",
+    "latin_bank": "KOI-7 N0-compatible printable positions, provisional ASCII mapping",
+    "cyrillic_bank": "KOI-7 N1"
+  }
+}
