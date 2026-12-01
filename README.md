@@ -50,7 +50,7 @@ devices/
     glyphs/           # optional normalized, reviewable glyph data
 tools/
   retrofonts.py       # inspect ROM, generate BDF, validate glyphs
-  fontforge.py        # optional FontForge conversion helper
+  fontforge_generate.py # optional BDF -> TTF helper (run by FontForge)
 tests/
   fixtures/           # synthetic test ROMs; no third-party ROM data
   test_retrofonts.py
@@ -71,7 +71,7 @@ validation tools use only the Python standard library.
 
 ```bash
 python tools/retrofonts.py inspect path/to/character-generator.bin \
-  --glyph-width 7 --glyph-height 8 --glyph-count 256
+  --glyph-count 256 --bytes-per-glyph 8
 
 python tools/retrofonts.py bdf path/to/character-generator.bin \
   --device devices/example/device.json \
