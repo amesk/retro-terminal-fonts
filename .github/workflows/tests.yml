@@ -60,3 +60,24 @@ jobs:
             dist/vt52/DEC-VT52.ttf
           if-no-files-found: error
           retention-days: 90
+
+  build-vt100-font:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install font build dependencies
+        run: python -m pip install --upgrade fonttools brotli
+      - name: Build TTF and WOFF2
+        run: python tools/build_vt100_font.py --output-dir dist/vt100
+      - name: Upload font artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: dec-vt100-fonts
+          path: |
+            dist/vt100/DEC-VT100.woff2
+            dist/vt100/DEC-VT100.ttf
+          if-no-files-found: error
+          retention-days: 90
