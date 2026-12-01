@@ -40,6 +40,28 @@ jobs:
           if-no-files-found: error
           retention-days: 90
 
+  build-15ie-h2-font:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install font build dependencies
+        run: python -m pip install --upgrade fonttools brotli
+      - name: Build KOI-7 N2 TTF and WOFF2
+        run: python tools/build_15ie_h2_font.py --output-dir dist/15ie-h2
+      - name: Upload font artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: elektronika-15ie-00-013-koi7-h2-fonts
+          path: |
+            dist/15ie-h2/Elektronika-15IE-00-013-KOI7-H2.woff2
+            dist/15ie-h2/Elektronika-15IE-00-013-KOI7-H2.ttf
+            dist/15ie-h2/build-report.json
+          if-no-files-found: error
+          retention-days: 90
+
   build-vt52-font:
     runs-on: ubuntu-latest
     steps:
