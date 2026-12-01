@@ -1,0 +1,29 @@
+{
+  "id": "dec-vt100",
+  "manufacturer": "Digital Equipment Corporation",
+  "model": "VT100",
+  "character_generator_rom": "23-018E2",
+  "source": "jeffpar/pcjs machines/dec/vt100/rom/23-018E2.bin",
+  "source_commit": "ffcc26112e04bff94fb44760b8cc4a9e307b2ae4",
+  "rom": {
+    "size_bytes": 2048,
+    "crc32": "6958458b",
+    "sha1": "103429674fc01c215bbc2c91962ae99231f8ae53",
+    "bytes_per_character": 16,
+    "active_scanlines": 10
+  },
+  "geometry": {
+    "glyph_width": 8,
+    "glyph_height": 10,
+    "cell_advance": 10
+  },
+  "encoding": {
+    "kind": "7-bit ASCII",
+    "unicode_range": "U+0020-U+007E"
+  },
+  "notes": [
+    "ROM bitmap extracted without raster embellishment.",
+    "VT100 video logic replicates terminal-edge pixels for horizontal rules and applies dot stretching to vertical strokes; these are intentionally not baked into the base font.",
+    "132-column mode has a different effective character cell width."
+  ]
+}
